@@ -7,6 +7,8 @@
 % Mathematics: amsart already provides amsmath and amsthm
 \usepackage{mathtools}
 \usepackage{amssymb}
+\usepackage[shortlabels]{enumitem}
+
 
 % Typography and figures
 \usepackage{microtype}
@@ -27,6 +29,7 @@
 \newtheorem{conjecture}[theorem]{Conjecture}
 \newtheorem{exercise}{Exercise}[section]
 
+
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
 \newtheorem{example}[theorem]{Example}
@@ -44,6 +47,8 @@
 \DeclareMathOperator{\Var}{Var}
 \DeclareMathOperator{\diag}{diag}
 
+
+
 \DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
 \DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
 
@@ -60,11 +65,23 @@ These notes expand on the treatment of sentential logic in Daniel J. Velleman's 
 \maketitle
 
 \section{Deductive Reasoning and Logical Connectives}
+
+When developing a proof, we explore how a conclusion might follow
+from what we know or assume. We then organize our reasoning into
+an argument that others can examine. Conversely, when checking
+someone else's proof, we begin with their argument and evaluate
+whether its conclusion follows logically from its premises.
+
 \begin{definition}
-An argument is a collection of statements, called premises, together with a statement, called the conclusion, which is presented as following from the premises.
+A logical argument, or simply an argument, is a collection
+of statements, called premises, together with a statement,
+called the conclusion, which is presented as following
+from the premises.
 \end{definition}
 
-It is important to distinguish the conclusion from the premises in an argument because, when constructing a proof, we must be clear about what we are given or assuming and what we are trying to prove.
+It is important to distinguish the conclusion from the premises:
+the premises state what we are given or assuming, while the
+conclusion states what we are trying to establish.
 
 
 \begin{definition}
@@ -79,11 +96,391 @@ An argument is \emph{sound} if and only if it's both valid and all its premises 
 
 Soundness is important in mathematical proofs because it guarantees that a conclusion is true when it follows logically from true premises. A valid argument alone does not establish the truth of its conclusion; its premises must also be true. Therefore, a rigorous mathematical proof must use valid reasoning based on established theorems, axioms, or previously proved statements.
 
-A deductive argument is an argument in which the premises are intended to establish the conclusion necessarily. It is valid if the conclusion must be true whenever all premises are true, and sound if it's valid and all its premises are true. A deductive argument is used to establish mathematical theorems, prove logical consequences, and verify the formal systems.
+\begin{definition}
+A deductive argument is an argument in which the premises
+are intended to guarantee the conclusion: if all the premises
+are true, the conclusion must be true.
+Deductive reasoning is the process of drawing conclusions
+from premises according to this standard of necessity.
+\end{definition}
 
-An inductive argument is an argument in which the premises provide evidence for the conclusion without guaranteeing its truth. An inductive argument is \emph{strong} if its premises make the conclusion highly probable, and \emph{cogent} if it is strong and its premises are true. An inductive argument is used to formulate mathematical conjectures, identify patterns, and and develop hypotheses.
+A deductive argument is \emph{valid} if its conclusion must
+be true whenever all its premises are true, and \emph{sound}
+if it is valid and all its premises are true. Thus, an argument
+can be deductive in intent while failing to be valid.
+Deductive arguments are used to establish mathematical
+theorems, prove logical consequences, and prove properties
+of formal systems.
 
-Key difference between a deductive argument and an inductive argument is that a deductive argument aims to establish logical necessity, whereas inductive arguments aim to establish probabilistic and evidential support.
+For example, from ``Every integer divisible by $4$ is even''
+and ``$12$ is divisible by $4$,'' we deduce that $12$ is even.
+This argument is valid because its premises guarantee its
+conclusion, and sound because both premises are true.
+
+By contrast, an \emph{inductive argument} is an argument in
+which the premises provide evidence for the conclusion
+without guaranteeing its truth. It is \emph{strong} if its
+premises, assuming they are true, make the conclusion highly
+probable, and \emph{cogent} if it is strong and all its premises
+are true. Inductive reasoning often uses observed cases to
+support a generalization and is used to identify patterns,
+formulate mathematical conjectures, and develop hypotheses.
+
+Another form of reasoning, \emph{abductive reasoning},
+seeks the best explanation of available evidence.
+Like inductive reasoning, it may support a conclusion
+without guaranteeing its truth.
+
+The key distinction is that deduction aims to establish
+logical necessity, whereas induction aims to provide
+probabilistic or evidential support, and abduction aims
+to identify the best explanation. Despite its name,
+\emph{mathematical induction} is a deductive proof method,
+not a form of inductive reasoning in this sense.
+
+\begin{definition}[Logical Entailment]
+Let $\Gamma$ be a set of propositional sentences and let
+$\varphi$ be a propositional sentence. Let
+$v : \mathcal{P} \to \{T,F\}$ be a truth assignment function,
+where $\mathcal{P}$ is the set of propositional variables.
+We extend $v$ recursively to all propositional formulas.
+
+We say that $\Gamma$ \emph{logically entails} $\varphi$,
+denoted by $\Gamma \models \varphi$, if and only if every
+truth assignment that satisfies all the sentences in
+$\Gamma$ also satisfies $\varphi$.
+
+Formally,
+\[
+\Gamma \models \varphi
+\iff
+\forall v \,
+(v \models \Gamma \implies v \models \varphi).
+\]
+
+Conversely, $\Gamma$ does not logically entail $\varphi$,
+denoted by $\Gamma \not\models \varphi$, if and only if
+there exists a truth assignment that satisfies all the
+sentences in $\Gamma$ but does not satisfy $\varphi$.
+
+Formally,
+\[
+\Gamma \not\models \varphi
+\iff
+\exists v \,
+(v \models \Gamma \land v \not\models \varphi).
+\]
+
+Such a truth assignment is called a \emph{counterexample}
+to the proposed logical entailment.
+\end{definition}
+
+One of the most interesting exercises in this section is
+the following, as it illustrates how logical entailment can
+be used to determine the validity of deductive arguments.
+
+\begin{exercise}
+    
+Identify the premises and conclusions of the following
+deductive arguments, analyze their logical forms, and
+determine whether the reasoning is valid.
+
+\begin{enumerate}[(a)]
+
+    \item Jane and Pete won't both win the math prize.
+    Pete will win either the math prize or the chemistry
+    prize. Jane will win the math prize. Therefore, Pete
+    will win the chemistry prize.
+
+    \item The main course will be either beef or fish.
+    The vegetable will be either peas or corn. We will
+    not have both fish as a main course and corn as a
+    vegetable. Therefore, we will not have both beef as
+    a main course and peas as a vegetable.
+
+    \item Either John or Bill is telling the truth.
+    Either Sam or Bill is lying. Therefore, either John
+    is telling the truth or Sam is lying.
+
+    \item Either sales will go up and the boss will be
+    happy, or expenses will go up and the boss won't be
+    happy. Therefore, sales and expenses will not both
+    go up.
+
+\end{enumerate}
+
+\end{exercise}
+
+\medskip
+
+\noindent\textbf{Solution.}
+
+To determine the validity of each argument, we first
+represent its atomic sentences using propositional
+variables, identify the set of premises $\Gamma$ and
+the conclusion $\varphi$, and then determine whether
+\[
+\Gamma \models \varphi.
+\]
+
+By the definition of logical entailment, the argument
+is valid if and only if every truth assignment satisfying
+all the premises in $\Gamma$ also satisfies $\varphi$.
+
+\begin{enumerate}[(a)]
+
+    \item We define the atomic sentences using the
+    following propositional variables:
+
+    \begin{align*}
+        p &: \text{Jane will win the math prize.} \\
+        q &: \text{Pete will win the math prize.} \\
+        q' &: \text{Pete will win the chemistry prize.}
+    \end{align*}
+
+    Then the set of premises is
+    \[
+    \Gamma =
+    \{\neg(p \land q),\ q \lor q',\ p\},
+    \]
+    and the conclusion is
+    \[
+    \varphi = q'.
+    \]
+
+    We need to determine whether
+    $\Gamma \models q'$.
+
+    Let $v$ be an arbitrary truth assignment such that
+    $v \models \Gamma$. Since $p \in \Gamma$, we have
+    $v(p)=T$. Furthermore, since
+    \[
+    v(\neg(p \land q))=T,
+    \]
+    it follows that $v(q)=F$.
+
+    Since $v(q \lor q')=T$ and $v(q)=F$, we must have
+    $v(q')=T$.
+
+    Thus, every truth assignment satisfying $\Gamma$
+    also satisfies $q'$. Therefore,
+    \[
+    \boxed{\Gamma \models q'.}
+    \]
+
+    Hence, the argument is \emph{valid}.
+
+
+    \item Similarly to part (a), we define the atomic
+    sentences using the following propositional variables:
+
+    \begin{align*}
+        p &: \text{The main course will be fish.} \\
+        q &: \text{The main course will be beef.} \\
+        r &: \text{The vegetable will be peas.} \\
+        u &: \text{The vegetable will be corn.}
+    \end{align*}
+
+    Then the set of premises is
+    \[
+    \Gamma =
+    \{p \lor q,\ r \lor u,\ \neg(p \land u)\},
+    \]
+    and the conclusion is
+    \[
+    \varphi = \neg(q \land r).
+    \]
+
+    We need to determine whether
+    $\Gamma \models \neg(q \land r)$.
+
+    Consider the truth assignment $v$ defined by
+    \[
+    v(p)=F,\quad
+    v(q)=T,\quad
+    v(r)=T,\quad
+    v(u)=F.
+    \]
+
+    Under this truth assignment, we have
+    \begin{align*}
+        v(p \lor q)
+            &= F \lor T = T, \\
+        v(r \lor u)
+            &= T \lor F = T, \\
+        v(\neg(p \land u))
+            &= \neg(F \land F) = T.
+    \end{align*}
+
+    Thus, $v \models \Gamma$. However,
+    \[
+    v(\neg(q \land r))
+    = \neg(T \land T)
+    = F.
+    \]
+
+    Consequently, $v \not\models \varphi$.
+
+    Therefore, there exists a truth assignment $v$
+    such that
+    \[
+    v \models \Gamma
+    \quad\text{and}\quad
+    v \not\models \varphi.
+    \]
+
+    By the definition of logical entailment,
+    \[
+    \boxed{\Gamma \not\models \neg(q \land r).}
+    \]
+
+    Hence, the argument is \emph{invalid}.
+
+
+    \item We define the atomic sentences using the
+    following propositional variables:
+
+    \begin{align*}
+        p &: \text{John is telling the truth.} \\
+        q &: \text{Bill is telling the truth.} \\
+        m &: \text{Sam is lying.}
+    \end{align*}
+
+    Notice that the sentence ``Bill is lying'' is
+    represented by $\neg q$.
+
+    Then the set of premises is
+    \[
+    \Gamma = \{p \lor q,\ m \lor \neg q\},
+    \]
+    and the conclusion is
+    \[
+    \varphi = p \lor m.
+    \]
+
+    We need to determine whether
+    $\Gamma \models p \lor m$.
+
+    Let $v$ be an arbitrary truth assignment such that
+    $v \models \Gamma$. We consider two cases.
+
+    \medskip
+    \noindent
+    \textbf{Case 1.} Suppose $v(q)=T$.
+
+    Then $v(\neg q)=F$. Since
+    $v(m \lor \neg q)=T$, we must have $v(m)=T$.
+    Consequently,
+    \[
+    v(p \lor m)=T.
+    \]
+
+    \medskip
+    \noindent
+    \textbf{Case 2.} Suppose $v(q)=F$.
+
+    Since $v(p \lor q)=T$ and $v(q)=F$, we must
+    have $v(p)=T$. Consequently,
+    \[
+    v(p \lor m)=T.
+    \]
+
+    \medskip
+
+    In both cases, $v \models \varphi$. Since these
+    cases exhaust all possible truth values of $q$,
+    every truth assignment satisfying $\Gamma$ also
+    satisfies $\varphi$.
+
+    Therefore,
+    \[
+    \boxed{\Gamma \models p \lor m.}
+    \]
+
+    Hence, the argument is \emph{valid}.
+
+
+    \item We define the atomic sentences using the
+    following propositional variables:
+
+    \begin{align*}
+        p &: \text{Sales will go up.} \\
+        q &: \text{The boss will be happy.} \\
+        m &: \text{Expenses will go up.}
+    \end{align*}
+
+    Then the set of premises is
+    \[
+    \Gamma =
+    \{(p \land q) \lor (m \land \neg q)\},
+    \]
+    and the conclusion is
+    \[
+    \varphi = \neg(p \land m).
+    \]
+
+    We need to determine whether
+    $\Gamma \models \neg(p \land m)$.
+
+    Consider the truth assignment $v$ defined by
+    \[
+    v(p)=T,\quad v(q)=T,\quad v(m)=T.
+    \]
+
+    Under this truth assignment, we have
+    \begin{align*}
+    v((p \land q) \lor (m \land \neg q))
+        &= (T \land T) \lor (T \land F) \\
+        &= T \lor F \\
+        &= T.
+    \end{align*}
+
+    Thus, $v \models \Gamma$. However,
+    \[
+    v(\neg(p \land m))
+    = \neg(T \land T)
+    = F.
+    \]
+
+    Consequently, $v \not\models \varphi$.
+
+    Therefore, there exists a truth assignment $v$
+    such that
+    \[
+    v \models \Gamma
+    \quad\text{and}\quad
+    v \not\models \varphi.
+    \]
+
+    By the definition of logical entailment,
+    \[
+    \boxed{\Gamma \not\models \neg(p \land m).}
+    \]
+
+    Hence, the argument is \emph{invalid}.
+
+\end{enumerate}
+
+\begin{remark}
+The preceding example illustrates an important distinction
+between establishing and disproving logical entailment.
+
+To establish that $\Gamma \models \varphi$, we must show
+that every truth assignment satisfying $\Gamma$ also
+satisfies $\varphi$. However, to establish that
+$\Gamma \not\models \varphi$, it is sufficient to construct
+a single truth assignment $v$ such that
+\[
+v \models \Gamma
+\quad\text{and}\quad
+v \not\models \varphi.
+\]
+
+Such a truth assignment is called a \emph{counterexample}
+to the proposed logical entailment. Thus, a single
+counterexample is sufficient to establish the invalidity
+of a deductive argument.
+\end{remark}
 
 \section{Truth Tables}
 This section establishes the semantic foundations of deductive reasoning using truth tables. It introduces various rigorous methods for determining the logical properties of mathematical statements. A truth table systematically evaluates a compound statement under every possible assignment of truth values to its component statements. We say two formulas are \emph{logically equivalent} if they have identical truth values under every possible assignment. Truth tables allow us to verify this equivalence rigorously.
