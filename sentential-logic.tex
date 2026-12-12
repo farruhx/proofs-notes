@@ -52,14 +52,30 @@
 \DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
 \DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
 
-\title{Short Notes on Sentential Logic}
+\title{
+    \textbf{Supplementary Notes on How to Prove It}\\[0.5em]
+    \large Chapter 1: Sentential Logic
+}
+
 \author{Farruh Habibullaev}
 \date{\today}
 
 \begin{document}
 
 \begin{abstract}
-These notes expand on the treatment of sentential logic in Daniel J. Velleman's \emph{How to Prove It}. They provide additional explanations of definitions and arguments, connect informal intuition with formal statements, and include selected proofs and exercises with detailed solutions.
+These notes accompany Chapter 1 (Sentential Logic) of
+Daniel J. Velleman's \emph{How to Prove It: A Structured
+Approach}. They expand upon the fundamental concepts
+of propositional logic, including deductive reasoning,
+logical connectives, truth assignments, logical entailment,
+and truth tables.
+
+The exposition emphasizes mathematical rigor by connecting
+informal intuition with formal definitions and arguments.
+Supplementary explanations, additional examples, and selected
+exercises with detailed solutions are included to deepen
+conceptual understanding and develop mathematical
+reasoning skills.
 \end{abstract}
 
 \maketitle
@@ -498,6 +514,310 @@ This section also introduces laws such as De Morgan's laws, distributive laws, a
 Semantic reasoning concerns the truth of formulas under interpretations; symbolic manipulation concerns transformations justified by logical laws; metalogical reasoning concerns properties of the logical system and its arguments, such as validity.
 
 \begin{exercise}
+Some mathematicians use the symbol $\downarrow$ to mean
+\emph{nor}. In other words, $P \downarrow Q$ means
+``neither $P$ nor $Q$.''
+
+\begin{enumerate}[label=(\alph*)]
+    \item Make a truth table for $P \downarrow Q$.
+
+    \item Find a formula using only the connectives
+    $\land$, $\lor$, and $\neg$ that is equivalent
+    to $P \downarrow Q$.
+
+    \item Find formulas using only the connective
+    $\downarrow$ that are equivalent to $\neg P$,
+    $P \lor Q$, and $P \land Q$.
+\end{enumerate}
+\end{exercise}
+
+By definition,
+\[
+    P \downarrow Q \equiv \neg(P \lor Q).
+\]
+
+\begin{enumerate}[label=(\alph*)]
+
+    \item The truth table for $P \downarrow Q$ is
+    given by
+    \[
+    \begin{array}{c|c|c|c}
+        P & Q & P \lor Q & P \downarrow Q \\ \hline
+        T & T & T & F \\
+        T & F & T & F \\
+        F & T & T & F \\
+        F & F & F & T
+    \end{array}
+    \]
+
+    \item By De Morgan's law,
+    \[
+    \begin{aligned}
+        P \downarrow Q
+        &\equiv \neg(P \lor Q) \\
+        &\equiv \neg P \land \neg Q.
+    \end{aligned}
+    \]
+
+    \item We express negation, disjunction, and
+    conjunction using only the connective
+    $\downarrow$.
+
+    \begin{enumerate}[label=(\roman*)]
+
+        \item \textbf{Negation.}
+        By the idempotent law of disjunction,
+        \[
+        \begin{aligned}
+            P \downarrow P
+            &\equiv \neg(P \lor P) \\
+            &\equiv \neg P.
+        \end{aligned}
+        \]
+        Thus,
+        \[
+            \neg P \equiv P \downarrow P.
+        \]
+
+        \item \textbf{Disjunction.}
+        By the double negation law and the result
+        established in part (i),
+        \[
+        \begin{aligned}
+            P \lor Q
+            &\equiv \neg\neg(P \lor Q) \\
+            &\equiv \neg(P \downarrow Q) \\
+            &\equiv (P \downarrow Q)
+                \downarrow (P \downarrow Q).
+        \end{aligned}
+        \]
+
+        \item \textbf{Conjunction.}
+        By De Morgan's law and the result
+        established in part (i),
+        \[
+        \begin{aligned}
+            P \land Q
+            &\equiv \neg(\neg P \lor \neg Q) \\
+            &\equiv (\neg P) \downarrow (\neg Q) \\
+            &\equiv (P \downarrow P)
+                \downarrow (Q \downarrow Q).
+        \end{aligned}
+        \]
+
+    \end{enumerate}
+\end{enumerate}
+
+\begin{remark}
+The preceding exercise demonstrates that the NOR
+connective is \emph{functionally complete}. In particular,
+\[
+\begin{aligned}
+    \neg P
+    &\equiv P \downarrow P, \\
+    P \lor Q
+    &\equiv (P \downarrow Q) \downarrow
+        (P \downarrow Q), \\
+    P \land Q
+    &\equiv (P \downarrow P) \downarrow
+        (Q \downarrow Q).
+\end{aligned}
+\]
+
+Since negation, disjunction, and conjunction can all
+be expressed using only NOR, every Boolean function
+of one or more variables can be represented using
+the NOR connective alone.
+
+Consequently, the singleton set of connectives
+$\{\downarrow\}$ is functionally complete.
+\end{remark}
+
+\begin{exercise}
+Use truth tables to determine which of these statements
+are tautologies, which are contradictions, and which
+are neither:
+
+\begin{enumerate}[label=(\alph*)]
+    \item $(P \lor Q) \land (\neg P \lor \neg Q)$.
+    \item $(P \lor Q) \land (\neg P \land \neg Q)$.
+    \item $(P \lor Q) \lor (\neg P \lor \neg Q)$.
+    \item $[P \land (Q \lor \neg R)] \lor
+          (\neg P \lor R)$.
+\end{enumerate}
+\end{exercise}
+
+\begin{enumerate}[label=(\alph*)]
+
+    \item By De Morgan's law,
+    \[
+    \begin{aligned}
+        &(P \lor Q) \land (\neg P \lor \neg Q)\\
+        &\equiv (P \lor Q) \land \neg(P \land Q).
+    \end{aligned}
+    \]
+
+    We construct the following truth table:
+    \[
+    \begin{array}{cc|ccc|c}
+        P & Q & P \land Q & \neg(P \land Q)
+        & P \lor Q
+        & (P \lor Q) \land \neg(P \land Q)\\
+        \hline
+        T & T & T & F & T & F\\
+        F & T & F & T & T & T\\
+        T & F & F & T & T & T\\
+        F & F & F & T & F & F
+    \end{array}
+    \]
+
+    Observing the last column, we see that the
+    formula is true under some truth assignments
+    and false under others. Therefore, the formula
+    is \emph{contingent}.
+
+    \item By De Morgan's law,
+    \[
+    \begin{aligned}
+        &(P \lor Q) \land (\neg P \land \neg Q)\\
+        &\equiv (P \lor Q) \land \neg(P \lor Q).
+    \end{aligned}
+    \]
+
+    We construct the following truth table:
+    \[
+    \begin{array}{cc|cc|c}
+        P & Q & P \lor Q & \neg(P \lor Q)
+        & (P \lor Q) \land \neg(P \lor Q)\\
+        \hline
+        T & T & T & F & F\\
+        F & T & T & F & F\\
+        T & F & T & F & F\\
+        F & F & F & T & F
+    \end{array}
+    \]
+
+    Since the formula is false under every possible
+    truth assignment, it is a \emph{contradiction}.
+
+    Alternatively, this conclusion can be established
+    without constructing a truth table. A formula and
+    its negation cannot both be true under the same
+    truth assignment. Hence,
+    \[
+        (P \lor Q) \land \neg(P \lor Q)
+        \equiv \bot.
+    \]
+
+    \item By De Morgan's law,
+    \[
+    \begin{aligned}
+        &(P \lor Q) \lor (\neg P \lor \neg Q)\\
+        &\equiv (P \lor Q) \lor \neg(P \land Q).
+    \end{aligned}
+    \]
+
+    We construct the following truth table:
+    \[
+    \begin{array}{cc|ccc|c}
+        P & Q & P \land Q & \neg(P \land Q)
+        & P \lor Q
+        & (P \lor Q) \lor \neg(P \land Q)\\
+        \hline
+        T & T & T & F & T & T\\
+        F & T & F & T & T & T\\
+        T & F & F & T & T & T\\
+        F & F & F & T & F & T
+    \end{array}
+    \]
+
+    Since the formula is true under every possible
+    truth assignment, it is a \emph{tautology}.
+
+    Alternatively, by the associative and commutative
+    laws of disjunction,
+    \[
+    \begin{aligned}
+        &(P \lor Q) \lor (\neg P \lor \neg Q)\\
+        &\equiv (P \lor \neg P) \lor
+                 (Q \lor \neg Q)\\
+        &\equiv \top \lor \top\\
+        &\equiv \top.
+    \end{aligned}
+    \]
+
+    \item By the distributive and associative laws,
+    \[
+    \begin{aligned}
+        &[P \land (Q \lor \neg R)]
+        \lor (\neg P \lor R)\\
+        &\equiv [(P \land Q) \lor (P \land \neg R)]
+        \lor (\neg P \lor R)\\
+        &\equiv (P \land Q) \lor (P \land \neg R)
+        \lor (\neg P \lor R).
+    \end{aligned}
+    \]
+
+    For convenience, let
+    \[
+    \begin{aligned}
+        A &:= P \land Q,\\
+        B &:= P \land \neg R,\\
+        C &:= \neg P \lor R.
+    \end{aligned}
+    \]
+
+    Then the original formula is equivalent to
+    $A \lor B \lor C$.
+
+    We construct the following truth table:
+    \[
+    \begin{array}{ccc|ccc|c}
+        P & Q & R & A & B & C & A \lor B \lor C\\
+        \hline
+        T & T & T & T & F & T & T\\
+        T & T & F & T & T & F & T\\
+        T & F & T & F & F & T & T\\
+        T & F & F & F & T & F & T\\
+        F & T & T & F & F & T & T\\
+        F & T & F & F & F & T & T\\
+        F & F & T & F & F & T & T\\
+        F & F & F & F & F & T & T
+    \end{array}
+    \]
+
+    Since the formula is true under every possible
+    truth assignment, it is a \emph{tautology}.
+
+    Alternatively, by De Morgan's law and the double
+    negation law,
+    \[
+    \begin{aligned}
+        \neg(P \land \neg R)
+        &\equiv \neg P \lor \neg\neg R\\
+        &\equiv \neg P \lor R.
+    \end{aligned}
+    \]
+
+    Substituting this equivalence into the formula,
+    we obtain
+    \[
+    \begin{aligned}
+        &[P \land (Q \lor \neg R)]
+        \lor (\neg P \lor R)\\
+        &\equiv (P \land Q) \lor (P \land \neg R)
+        \lor \neg(P \land \neg R)\\
+        &\equiv (P \land Q) \lor
+        [(P \land \neg R) \lor \neg(P \land \neg R)]\\
+        &\equiv (P \land Q) \lor \top\\
+        &\equiv \top.
+    \end{aligned}
+    \]
+
+\end{enumerate}
+
+
+\begin{exercise}
 Suppose the conclusion of an argument is a tautology. What can you conclude about the validity of the argument? What if the conclusion is a contradiction? What if one of the premises is either a tautology or a contradiction?
 \end{exercise}
 
@@ -508,6 +828,7 @@ If a conclusion is a contradiction, then it's false under every truth assignment
 If one of the premises is a tautology, this alone does not determine whether the argument is valid. Since that premise is always true, adding or removing it does affect validity.
 
 If one of the premises is a contradiction, the argument is valid, since the premises can never all be true at the same time.
+
 
 
 % Once you create references.bib and cite an entry,
